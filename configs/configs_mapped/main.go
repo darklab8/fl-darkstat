@@ -434,7 +434,16 @@ func (m *MappedConfigs) Read(ctx context.Context, file1path utils_types.FilePath
 				defer func() {
 					if r := recover(); r != nil {
 						logus.LogCli.Errorln("Recovered in f", r)
-						logus.LogCli.Errorln("file that cause it=", file.File, index)
+
+						if file == nil {
+							logus.LogCli.Errorln("file/iniloader is nil. File does not exist? ", file, index)
+						} else {
+							if file.File == nil {
+								logus.LogCli.Errorln("file.File is nil", file.File, index)
+							} else {
+								logus.LogCli.Errorln("file.File that causes it", file.File.GetFilepath(), index)
+							}
+						}
 						panic(r)
 					}
 				}()
