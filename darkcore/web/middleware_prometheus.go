@@ -113,6 +113,13 @@ func prometheusMidleware(next http.Handler) http.Handler {
 
 		user_agent := r.Header.Get("User-Agent")
 
+		if value := r.Header.Get("X-Real-IP"); value != "" {
+			ip = value
+		}
+		if value := r.Header.Get("X-Forwarded-For"); value != "" {
+			ip = value
+		}
+
 		Logger := Log.WithFields(
 			typelog.String("url_pattern", pattern),
 			typelog.Int("status_code", rec.status),
@@ -120,6 +127,11 @@ func prometheusMidleware(next http.Handler) http.Handler {
 			typelog.Float64("duration", time_finish),
 			typelog.Int("body_size", rec.body_size),
 			typelog.String("user_agent", user_agent),
+			typelog.String("secchua", r.Header.Get("Sec-CH-UA")),
+			typelog.String("secfetchsite", r.Header.Get("Sec-Fetch-Site")),
+			typelog.String("referer", r.Header.Get("Referer")),
+			typelog.String("origin", r.Header.Get("Origin")),
+			typelog.String("ip", ip),
 			typelog.String("method", r.Method),
 			typelog.Any("body", string(bodyBytes)),
 		)
