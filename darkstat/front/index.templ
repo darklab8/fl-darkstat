@@ -13,7 +13,122 @@ import (
 	"strings"
 )
 
+templ Entrypoint(shared *types.SharedData) {
+	@TabMenu(urls.Docs, tab.ShowEmpty(false), shared)
+	@tab.TabContent() {
+		<style>
+			.welcome {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				box-sizing: border-box;
+				min-height: 80vh;
+				padding: 2rem 1.25rem;
+				text-align: center;
+				font-family: Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+			}
+			.welcome h1 {
+				font-size: clamp(2.5rem, 6vw, 3.75rem);
+				font-weight: 700;
+				line-height: 1.1;
+				letter-spacing: 0.01em;
+				text-wrap: balance;
+				// margin-bottom: 25px;
+			}
+			.welcome h1::after {
+				content: "";
+				display: block;
+				width: 30rem;
+				height: 3px;
+				margin: 1.25rem auto 1.75rem;
+				background: linear-gradient(90deg, transparent, var(--color_text), transparent);
+			}
+			.welcome p {
+				max-width: 38rem;
+				font-size: 1.325rem;
+				line-height: 1.7;
+				text-wrap: pretty;
+			}
+			.welcome .lead {
+				margin-bottom: 0.75rem;
+				font-size: 1.55rem;
+				font-weight: 600;
+			}
+			.welcome a {
+				color: #2f8ae6;
+				text-decoration: underline;
+				text-underline-offset: 0.2em;
+			}
+			.welcome a:hover {
+				text-decoration-thickness: 2px;
+			}
+			.welcome a:focus-visible {
+				outline: 2px solid currentColor;
+				outline-offset: 3px;
+			}
+			.link {
+			color: #0066cc;
+			text-decoration: underline;
+			cursor: pointer;
+			}
+			.link:hover {
+			color: #004499;
+			text-decoration: none;
+			}
+
+			.link:active {
+			color: #cc0000;
+			}
+
+			.link:focus-visible {
+			outline: 2px solid #0066cc;
+			outline-offset: 2px;
+			}
+		</style>
+		<textbody class="welcome">
+			<h1>Welcome to darkstat</h1>
+			<p class="lead">Documentation is available <span class="link" hx-trigger="click" hx-get={ types.GetCtx(ctx).SiteRoot + urls.Docs.ToString() } hx-target="#tabs" hx-swap="innerHTML">here</span></p>
+			<p>
+				The docs explain all the extra functionality: how to find items compatible with
+				ship hardpoints, 
+				if shared.ShowDisco {
+					find tech-compatible equipment, 
+				}
+				navigate trading data information, filter items by infocard found words, and more.
+				In Text and Video ways!
+			</p>
+			<p>
+				To get started, click one of tabs above for category of things.
+			</p>
+			<p>
+				And remember, that there is more than one vanilla theme, 
+				if settings.IsApiActive() {
+					<a href={ templ.SafeURL(types.GetCtx(ctx).SiteUrl + "swagger") }>API</a> for programmatic access,
+				} else {
+					API for programmatic access (only in live backend mode), 
+				}
+				if settings.Env.IsExpermentalMapWithDarkstatOn {
+					online <a href={ templ.SafeURL(types.GetCtx(ctx).SiteUrl + string(map_urls.Index)) }>map</a>,
+				} else if settings.Env.MapByUrl != "" {
+					online <a href={ templ.SafeURL(settings.Env.MapByUrl) }>map</a>,
+				} else {
+					online map (inactive),
+				}
+				and it is even usable <a href="https://github.com/darklab8/fl-darkstat#local-usage">locally</a>!
+			</p>
+		</textbody>
+	}
+}
+
 templ Index(theme types.Theme, shared *types.SharedData) {
+	@tab.Html5(theme, shared) {
+		// <div id="tabs" hx-get={ types.GetCtx(ctx).SiteRoot + urls.Docs.ToString() } hx-trigger="load" hx-target="#tabs" hx-swap="innerHTML"></div>
+		<div id="tabs" hx-get={ types.GetCtx(ctx).SiteRoot + urls.Entrypoint.ToString() } hx-trigger="load" hx-target="#tabs" hx-swap="innerHTML"></div>
+	}
+}
+
+templ IndexDocs(theme types.Theme, shared *types.SharedData) {
 	@tab.Html5(theme, shared) {
 		<div id="tabs" hx-get={ types.GetCtx(ctx).SiteRoot + urls.Docs.ToString() } hx-trigger="load" hx-target="#tabs" hx-swap="innerHTML"></div>
 	}

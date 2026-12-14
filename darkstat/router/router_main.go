@@ -96,6 +96,14 @@ func (l *Router) Link(ctx context.Context) *builder.Builder {
 				urls.Docs,
 				front.DocsT(tab.ShowEmpty(false), shared),
 			),
+			builder.NewComponent(
+				tab.AllItemsUrl(urls.Entrypoint),
+				front.Entrypoint(shared),
+			),
+			builder.NewComponent(
+				urls.Entrypoint,
+				front.Entrypoint(shared),
+			),
 			builder.NewComponent(urls.Index, front.Index(theme.ParseDefaultThemeName(settings.Env.DefaultTheme), shared)),
 		}
 		mainComps = append(mainComps,
