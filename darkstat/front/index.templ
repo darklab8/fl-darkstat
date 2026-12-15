@@ -104,7 +104,7 @@ templ Entrypoint(shared *types.SharedData) {
 			<p>
 				And remember, that there is more than one vanilla theme, 
 				if settings.IsApiActive() {
-					<a href={ templ.SafeURL(types.GetCtx(ctx).SiteUrl + "swagger") }>API</a> for programmatic access,
+					<a href={ templ.SafeURL(settings.Env.SiteHost + "/" + urls.Swagger.ToString()) }>API</a> for programmatic access,
 				} else {
 					API for programmatic access (only in live backend mode), 
 				}
