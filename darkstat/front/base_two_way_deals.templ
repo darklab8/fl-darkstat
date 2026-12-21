@@ -9,6 +9,7 @@ import (
 	"github.com/darklab8/fl-darkstat/darkstat/front/tab"
 	"github.com/darklab8/fl-darkstat/darkstat/front/types"
 	"github.com/darklab8/fl-darkstat/darkstat/front/urls"
+	"github.com/darklab8/fl-darkstat/darkstat/settings"
 	"math"
 	"strconv"
 )
@@ -36,8 +37,10 @@ func GetTwoRoutes(TwoWayDeals []*configs_export.TwoWayDeal, mode tab.ShowEmpty) 
 		if configs_export.HasPoBs(two_way_route) > 2 {
 			continue
 		}
-		if configs_export.HasLinersAndetc(two_way_route) {
-			continue
+		if !settings.Env.TradeRoutesBestAddLiners {
+			if configs_export.HasLinersAndetc(two_way_route) {
+				continue
+			}
 		}
 
 		results = append(results, two_way_route)

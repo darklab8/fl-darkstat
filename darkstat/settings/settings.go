@@ -52,7 +52,8 @@ type DarkstatEnvVars struct {
 	TradeRoutesBestDisablePobs          bool
 	TradeRoutesBestZonerForbiddenRoutes bool
 	TradeRoutesBestTwoWaysLimitPobs     int
-	TradeRoutesBestDisableLiners        bool
+	TradeRoutesBestDisableLiners        bool // diabled by default eh?
+	TradeRoutesBestAddLiners            bool
 
 	IsCPUProfilerEnabled bool
 	IsMemProfilerEnabled bool
@@ -113,7 +114,10 @@ func init() {
 		TradeRoutesBestZonerForbiddenRoutes: env.GetBoolOr("TRADE_ROUTES_ZONER_WHALE_ROUTES_ONLY", *darkflag.TradeRoutesBestZonerForbiddenRoutes, enverant.WithDesc("removes all zoner whale not compatible routes")),
 
 		TradeRoutesBestTwoWaysLimitPobs: env.GetIntOr("TRADE_ROUTES_BEST_TWO_WAY_LIMIT_POBS", 99, enverant.WithDesc("Limit amount of pobs participating in 2 way routes")),
-		TradeRoutesBestDisableLiners:    env.GetBoolOr("TRADE_ROUTES_DISABLE_LINERS", false, enverant.WithDesc("")),
+		TradeRoutesBestAddLiners:        env.GetBoolOr("TRADE_ROUTES_ENABLE_LINERS", *darkflag.TradeDealsLinersOn, enverant.WithDesc("")),
+
+		// TODO delete this TradeRoutesBestDisableLiners option somehow
+		TradeRoutesBestDisableLiners: env.GetBoolOr("TRADE_ROUTES_DISABLE_LINERS", false, enverant.WithDesc("Probably broken option. Liners are already disabled by default.")),
 
 		IsExpermentalMapWithDarkstatOn: env.GetBoolOr("EXPERIMENTAL_MAP_ON", *darkflag.IsMapRunWithDarkstatEnabled, enverant.WithDesc("enabled map as part of darkstat. VERY EXPERIMENTAL: may lead to drastic CPU and RAM performance issues, running `map web` separately is recommended. PERFORMANCE HEAVY. by default off. use `map web` if u wish to turn it on faster")),
 		MapByUrl:                       env.GetStrOr("MAP_BY_URL", "", enverant.WithDesc("If there is deployment of darkmap, or any other map, link here its url")),
